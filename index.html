@@ -25,7 +25,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="./"><img src="assets/company-logo.png" width="36" height="36" alt=""><span>HexaMetric</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
-      <nav id="main-nav" aria-label="Main navigation"><a href="#tools">Tools</a><a href="#about">About</a><a class="nav-contact" href="mailto:contact@supersonicbee.com">Contact</a></nav>
+      <nav id="main-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#developers">Developers</a><a href="#about">About</a><a class="nav-contact" href="mailto:contact@supersonicbee.com">Contact</a></nav>
     </div>
   </header>
   <div class="page-scroll">
@@ -33,23 +33,57 @@
       <section class="wrap hero">
         <div>
           <h1>Geometry, materials<br><em>and mass.</em></h1>
-          <p>Choose a shape, enter its dimensions and select a material to calculate mass. Apply a price per gram to estimate the material cost. Use HexaMetric Core in a C++ application, work through a calculation on the desktop, or automate it from the command line.</p>
-          <div class="hero-actions"><a class="button" href="#tools">Explore the tools</a><a href="https://github.com/hexametriclabs">View on GitHub</a></div>
+          <p>Choose a shape or open a file, select a material and see the mass. Add a price to estimate the material cost.</p>
+          <div class="hero-actions"><a id="download" class="button" href="https://github.com/HexaMetricLabs/hexametric-core/releases/latest">Download</a><a href="https://github.com/hexametriclabs">View on GitHub</a></div>
         </div>
-        <img class="illustration" src="assets/gold-ingot.svg" width="480" height="340" alt="A rectangular pure gold ingot measuring 50 × 20 × 5 mm has a volume of 5 cm³ and a mass of 96.6 g. At an example rate of €100 per gram, its estimated material price is €9,660.">
+        <figure class="result-card">
+          <img src="assets/desktop/pipe.webp" width="1360" height="680" alt="A sample aluminium pipe in the 3D view of the HexaMetric desktop app">
+          <dl>
+            <div><dt>Selected material</dt><dd>Aluminium 6061</dd></div>
+            <div><dt>Volume</dt><dd>103.67 cm³</dd></div>
+            <div><dt>Mass at 2.7 g/cm³</dt><dd><strong>279.92 g</strong></dd></div>
+            <div class="result-total"><dt><strong>Estimated material price</strong><br>Example rate of €4.50/kg</dt><dd>€1.26</dd></div>
+          </dl>
+        </figure>
       </section>
-      <section id="tools" class="wrap projects">
-        <h2>HexaMetric tools</h2>
+      <section id="how-it-works" class="wrap projects">
+        <h2>How it works</h2>
+        <figure class="demo">
+          <video autoplay loop muted playsinline poster="assets/desktop/demo-calculate-poster.jpg" width="1920" height="1200" aria-label="Demo: a pipe is selected, its dimensions are entered, aluminium 6061 is found in the material search, and the app shows the mass and cost.">
+            <source src="assets/desktop/demo-calculate.webm" type="video/webm">
+            <source src="assets/desktop/demo-calculate.mp4" type="video/mp4">
+          </video>
+          <figcaption><p>Enter the dimensions, pick a material and get the mass and cost. Parts and prices are examples.</p></figcaption>
+        </figure>
+        <div class="showcase">
+          <figure>
+            <video autoplay loop muted playsinline poster="assets/desktop/demo-3d-view-poster.jpg" width="1920" height="1200" aria-label="Demo: a gear from an STL file is rotated, its material is changed from steel to brass, and it is shown as a wireframe and from the top.">
+              <source src="assets/desktop/demo-3d-view.webm" type="video/webm">
+              <source src="assets/desktop/demo-3d-view.mp4" type="video/mp4">
+            </video>
+            <figcaption><h3>STL models</h3><p>Open a model, rotate it and compare materials.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/desktop/dxf-dark.webp" width="2560" height="1600" loading="lazy" alt="A sample mounting plate with bolt holes, made from a DXF drawing with a thickness of 12 mm. In aluminium 6061 its mass is 253.41 g.">
+            <figcaption><h3>DXF drawings</h3><p>Enter a thickness to turn a drawing into a solid part.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/desktop/print-dark.webp" width="2560" height="1600" loading="lazy" alt="A sample gear in PLA with 20% infill and a 1.2 mm shell. The estimated printed mass is 33.303 g, compared with 65.231 g when solid.">
+            <figcaption><h3>3D print estimates</h3><p>Set the infill and shell to estimate the printed mass.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/desktop/materials-dark.webp" width="2560" height="1600" loading="lazy" alt="The material search with “316” entered. It lists the stainless steel grades 316, 316L and 316Ti with their densities.">
+            <figcaption><h3>Material search</h3><p>Search by grade or number, or enter your own density.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="developers" class="wrap projects">
+        <h2>For developers</h2>
         <div class="cards">
           <article>
             <h3>C++ library</h3>
             <p>Use HexaMetric Core to calculate properties such as volume and mass in your own engineering software.</p>
             <a href="https://github.com/hexametriclabs/hexametric-core">Explore Core</a>
-          </article>
-          <article>
-            <h3>Desktop app</h3>
-            <p>Work through individual calculations in a graphical interface backed by HexaMetric Core.</p>
-            <a href="https://github.com/hexametriclabs/hexametric-core/tree/main/executables/hexametric-gui">Explore the desktop app</a>
           </article>
           <article>
             <h3>Command line</h3>
