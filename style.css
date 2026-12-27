@@ -40,6 +40,7 @@ button { font: inherit; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 24px; margin-top: 28px; }
 .hero-actions a { font-size: .925rem; }
 .button { display: inline-block; color: white; background: var(--navy); border: 1px solid var(--navy); border-radius: 6px; padding: 12px 20px; font-weight: 650; text-decoration: none; }
+.button[hidden] { display: none; }
 .button:hover { background: var(--violet); border-color: var(--violet); color: white; }
 .store-badge img { display: block; width: auto; height: 50px; }
 figure { margin: 0; }

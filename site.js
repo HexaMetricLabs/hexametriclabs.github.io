@@ -48,32 +48,18 @@ stopAutoplay();
 reducedMotion.addEventListener("change", stopAutoplay);
 
 const download = document.querySelector("#download");
+const snapStore = document.querySelector("#snap-store");
 
-if (download) {
-  const releases = "https://github.com/HexaMetricLabs/hexametric-core/releases";
+// Phones and unknown systems keep the link to the release page.
+if (download && snapStore) {
   const agent = navigator.userAgent;
 
-  // Other systems keep the link to the release page.
   if (/Windows NT/.test(agent)) {
     download.textContent = "Download for Windows";
-    download.href = `${releases}/latest/download/hexametric-windows-amd64.zip`;
-  } else if (/Linux/.test(agent) && !/Android/.test(agent)) {
-    download.textContent = "Download for Ubuntu 24.04";
-    download.href = `${releases}/download/v1.0.0/hexametric_1.0.0_amd64.deb`;
-
-    // The .deb name contains the version, so look up the latest one on click.
-    // The link itself is the fallback.
-    download.addEventListener("click", async (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      let url = download.href;
-      try {
-        const response = await fetch("https://api.github.com/repos/HexaMetricLabs/hexametric-core/releases/latest", { signal: AbortSignal.timeout(3000) });
-        const { assets } = await response.json();
-        url = assets.find(({ name }) => /^hexametric_.*_amd64\.deb$/.test(name)).browser_download_url;
-      } catch {}
-      location.assign(url);
-    });
+    download.href = "https://github.com/HexaMetricLabs/hexametric-core/releases/latest/download/hexametric-windows-amd64.zip";
+  } else if (/Linux x86_64/.test(agent) && !/Android/.test(agent)) {
+    download.hidden = true;
+    snapStore.hidden = false;
   }
 }
 
