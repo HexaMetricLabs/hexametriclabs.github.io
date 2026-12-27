@@ -41,6 +41,7 @@ button { font: inherit; }
 .hero-actions a { font-size: .925rem; }
 .button { display: inline-block; color: white; background: var(--navy); border: 1px solid var(--navy); border-radius: 6px; padding: 12px 20px; font-weight: 650; text-decoration: none; }
 .button:hover { background: var(--violet); border-color: var(--violet); color: white; }
+.store-badge img { display: block; width: auto; height: 50px; }
 figure { margin: 0; }
 figure video, figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #14181c; border: 1px solid var(--line); border-radius: 8px; }
 .result-card { width: 100%; max-width: 480px; justify-self: center; overflow: hidden; color: #eaf0f7; background: #1a2e47; border-radius: 14px; }
